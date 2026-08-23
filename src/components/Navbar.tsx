@@ -34,12 +34,12 @@ export default function Navbar() {
           <Logo variant="nav" priority />
         </a>
 
-        <nav className="hidden items-center gap-9 md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-[13px] font-medium tracking-wide text-white/75 transition hover:text-gold-400"
+              className="text-[12px] font-medium tracking-[0.06em] text-white/70 transition hover:text-gold-400"
             >
               {link.label}
             </a>

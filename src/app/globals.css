@@ -1,22 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  /* Slate-blue brand plate (matches official logo background) */
-  --slate-base: #6b7789;
-  --slate-deep: #556070;
-  --slate-light: #8491a3;
-  --slate-muted: #5a6678;
+  --slate-base: #636e7e;
+  --slate-deep: #4f5866;
+  --slate-light: #7a8596;
+  --slate-muted: #565f6d;
   --navy-brand: #1a3a6b;
   --navy-deep: #0f2744;
   --gold-400: #d4b978;
   --gold-500: #c9a962;
   --gold-600: #a8874f;
   --cream: #f4f1ea;
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.82);
-  --text-muted: rgba(255, 255, 255, 0.58);
-  --border: rgba(255, 255, 255, 0.12);
-  --border-strong: rgba(255, 255, 255, 0.2);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
 }
 
 @theme inline {
@@ -40,8 +36,9 @@ html {
 
 body {
   background: var(--slate-base);
-  color: var(--text-primary);
+  color: #ffffff;
   font-family: var(--font-dm-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
@@ -51,94 +48,154 @@ body {
 
 .grid-overlay {
   background-image:
-    linear-gradient(color-mix(in srgb, white 6%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, white 6%, transparent) 1px, transparent 1px);
-  background-size: 72px 72px;
+    linear-gradient(color-mix(in srgb, white 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, white 4%, transparent) 1px, transparent 1px);
+  background-size: 80px 80px;
 }
 
 .noise-overlay {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   background-repeat: repeat;
-  background-size: 180px 180px;
+  background-size: 200px 200px;
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #f0ddb0 0%, #c9a962 45%, #a8874f 100%);
+  background: linear-gradient(135deg, #e8d4a8 0%, #c9a962 50%, #a8874f 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.card-glass {
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--slate-deep) 88%, black),
-    color-mix(in srgb, var(--slate-muted) 92%, black)
-  );
-  border: 1px solid var(--border);
-  box-shadow:
-    0 16px 40px -20px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 color-mix(in srgb, white 8%, transparent);
-}
-
-.card-glass:hover {
-  border-color: color-mix(in srgb, var(--gold-500) 35%, transparent);
-}
-
 .section-label {
-  letter-spacing: 0.32em;
+  letter-spacing: 0.34em;
   text-transform: uppercase;
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 600;
   color: var(--gold-400);
+}
+
+.section-title {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: white;
 }
 
 .section-surface {
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--slate-deep) 55%, transparent) 0%,
+    color-mix(in srgb, var(--slate-deep) 40%, transparent) 0%,
     transparent 100%
   );
 }
 
+.divider-gold {
+  width: 3rem;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--gold-500) 70%, transparent),
+    transparent
+  );
+}
+
+.card-glass,
+.card-elevated {
+  background: color-mix(in srgb, var(--slate-deep) 75%, black);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px -16px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-elevated:hover,
+.card-glass:hover {
+  border-color: color-mix(in srgb, var(--gold-500) 28%, transparent);
+  box-shadow: 0 12px 40px -16px rgba(0, 0, 0, 0.4);
+}
+
 .logo-glow {
-  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.2));
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--navy-brand), var(--navy-deep));
+  background: var(--navy-brand);
   color: white;
-  border: 1px solid color-mix(in srgb, white 12%, transparent);
-  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.4);
+  border: 1px solid color-mix(in srgb, white 8%, transparent);
+  transition: background 0.2s ease, transform 0.15s ease;
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #234a7d, var(--navy-brand));
+  background: #234a7d;
 }
 
 .btn-outline {
   border: 1px solid var(--border-strong);
-  background: color-mix(in srgb, white 6%, transparent);
+  background: transparent;
   color: var(--cream);
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .btn-outline:hover {
-  border-color: color-mix(in srgb, var(--gold-500) 50%, transparent);
-  background: color-mix(in srgb, var(--gold-500) 10%, transparent);
-}
-
-.service-pill {
-  border: 1px solid var(--border-strong);
-  background: color-mix(in srgb, var(--slate-deep) 70%, black);
-  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.35);
-}
-
-.service-pill:hover {
   border-color: color-mix(in srgb, var(--gold-500) 45%, transparent);
-  background: color-mix(in srgb, var(--slate-muted) 85%, black);
+  background: color-mix(in srgb, white 4%, transparent);
 }
 
-.team-photo {
+.hero-link {
+  padding: 0.25rem 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.hero-link:hover {
+  color: var(--gold-400);
+}
+
+.headshot-ring {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 9999px;
+  padding: 3px;
+  background: linear-gradient(145deg, var(--gold-500), color-mix(in srgb, var(--gold-500) 30%, var(--slate-deep)));
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.35);
+}
+
+.headshot-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 15%;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.field-input {
+  width: 100%;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--slate-deep) 50%, transparent);
+  padding: 0.7rem 1rem;
+  font-size: 0.8125rem;
+  color: white;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.field-input:focus {
+  border-color: color-mix(in srgb, var(--gold-500) 45%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold-500) 12%, transparent);
 }
