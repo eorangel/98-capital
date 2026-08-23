@@ -22,7 +22,7 @@ const team = [
   {
     name: "Erick Ortiz",
     role: "Partner · Financial Consulting & Strategy",
-    bio: "Bachelor's degree in Actuarial Science and Master's degree in Economics and Finance from Universidad La Salle (Mexico). Expert in company formation, financial analysis, and advisory services — helping business owners deploy capital with discipline, clarity, and long-term vision.",
+    bio: "Bachelor's degree in Actuarial Science and Master's degree in Economics and Finance from Universidad La Salle (Mexico). Expert in company formation, financial analysis, and advisory services.",
     phone: "210-684-3291",
     tel: "2106843291",
     email: "erickortizrangel@gmail.com",
