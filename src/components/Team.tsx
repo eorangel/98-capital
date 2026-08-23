@@ -24,14 +24,14 @@ const team = [
 
 export default function Team() {
   return (
-    <section id="team" className="section-surface border-t border-white/6 py-28">
+    <section id="team" className="section-surface border-t border-[var(--border)] py-28">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="section-label mb-4">Leadership</p>
-          <h2 className="font-serif text-4xl font-semibold text-white sm:text-5xl">
+          <h2 className="font-serif text-4xl font-semibold text-navy-deep sm:text-5xl">
             Three partners. One standard of excellence.
           </h2>
-          <p className="mt-5 text-lg text-white/60">
+          <p className="mt-5 text-lg text-text-secondary">
             Our founding team blends markets expertise, global finance, and
             technology-driven operations — united by a commitment to serve Texas
             entrepreneurs with integrity.
@@ -40,24 +40,23 @@ export default function Team() {
 
         <div className="mt-16 grid gap-8 lg:grid-cols-3">
           {team.map((member) => (
-            <article
-              key={member.name}
-              className="card-glass flex flex-col rounded-2xl p-8 transition hover:border-gold-500/20"
-            >
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-gold-500/30 bg-gold-500/10 font-serif text-xl font-semibold text-gold-400">
+            <article key={member.name} className="card-glass flex flex-col rounded-2xl p-8 transition">
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-gold-500/30 bg-gold-500/10 font-serif text-xl font-semibold text-gold-600">
                 {member.name
                   .split(" ")
                   .map((n) => n[0])
                   .join("")}
               </div>
-              <h3 className="font-serif text-2xl font-semibold text-white">{member.name}</h3>
-              <p className="mt-1 text-sm font-medium text-gold-500">{member.role}</p>
-              <p className="mt-5 flex-1 text-sm leading-relaxed text-white/60">{member.bio}</p>
-              <div className="mt-8 space-y-2 border-t border-white/8 pt-6 text-sm">
-                <p className="text-white/50">{member.phone}</p>
+              <h3 className="font-serif text-2xl font-semibold text-navy-deep">{member.name}</h3>
+              <p className="mt-1 text-sm font-medium text-gold-600">{member.role}</p>
+              <p className="mt-5 flex-1 text-sm leading-relaxed text-text-secondary">
+                {member.bio}
+              </p>
+              <div className="mt-8 space-y-2 border-t border-[var(--border)] pt-6 text-sm">
+                <p className="text-text-muted">{member.phone}</p>
                 <a
                   href={`mailto:${member.email}`}
-                  className="block font-medium text-gold-400 transition hover:text-gold-300"
+                  className="block font-medium text-navy-700 transition hover:text-gold-600"
                 >
                   {member.email}
                 </a>

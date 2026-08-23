@@ -25,13 +25,13 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "border-b border-white/6 bg-navy-deep/88 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.35)]"
-          : "bg-gradient-to-b from-navy-deep/90 to-transparent"
+          ? "border-b border-[var(--border)] bg-surface-elevated/92 backdrop-blur-xl shadow-[0_4px_24px_rgba(10,27,51,0.06)]"
+          : "bg-surface-base/80 backdrop-blur-sm"
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 lg:px-8">
-        <a href="#" className="transition opacity-95 hover:opacity-100">
-          <Logo variant="nav" priority />
+        <a href="#" className="transition hover:opacity-90">
+          <Logo variant="nav" />
         </a>
 
         <nav className="hidden items-center gap-9 md:flex">
@@ -39,7 +39,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-[13px] font-medium tracking-wide text-white/65 transition hover:text-gold-400"
+              className="text-[13px] font-medium tracking-wide text-text-secondary transition hover:text-navy-deep"
             >
               {link.label}
             </a>
@@ -55,20 +55,20 @@ export default function Navbar() {
           className="flex flex-col gap-1.5 md:hidden"
           onClick={() => setOpen((v) => !v)}
         >
-          <span className={`h-0.5 w-6 bg-white/90 transition ${open ? "translate-y-2 rotate-45" : ""}`} />
-          <span className={`h-0.5 w-6 bg-white/90 transition ${open ? "opacity-0" : ""}`} />
-          <span className={`h-0.5 w-6 bg-white/90 transition ${open ? "-translate-y-2 -rotate-45" : ""}`} />
+          <span className={`h-0.5 w-6 bg-navy-deep transition ${open ? "translate-y-2 rotate-45" : ""}`} />
+          <span className={`h-0.5 w-6 bg-navy-deep transition ${open ? "opacity-0" : ""}`} />
+          <span className={`h-0.5 w-6 bg-navy-deep transition ${open ? "-translate-y-2 -rotate-45" : ""}`} />
         </button>
       </div>
 
       {open && (
-        <div className="border-t border-white/6 bg-navy-deep/95 px-6 py-6 backdrop-blur-xl md:hidden">
+        <div className="border-t border-[var(--border)] bg-surface-elevated px-6 py-6 md:hidden">
           <nav className="flex flex-col gap-4">
             {links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-base font-medium text-white/85"
+                className="text-base font-medium text-text-primary"
                 onClick={() => setOpen(false)}
               >
                 {link.label}
