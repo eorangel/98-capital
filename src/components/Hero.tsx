@@ -1,9 +1,12 @@
 import Logo from "@/components/Logo";
+import HeroVideoBackground from "@/components/HeroVideoBackground";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[90vh] flex-col items-center justify-center px-6 pt-28 pb-20 text-center">
-      <div className="frame-corners relative z-10 flex max-w-3xl flex-col items-center px-4 py-6">
+    <section className="hero-section relative flex min-h-[92vh] flex-col items-center justify-center overflow-hidden px-6 pt-28 pb-20 text-center">
+      <HeroVideoBackground />
+
+      <div className="frame-corners relative z-10 flex max-w-3xl flex-col items-center px-4 py-8">
         <Logo variant="hero" priority />
 
         <p className="mt-7 font-serif text-xl font-medium italic tracking-wide text-[var(--navy-brand)] sm:text-2xl">
@@ -44,7 +47,7 @@ export default function Hero() {
       <a
         href="#stats"
         aria-label="Scroll to learn more"
-        className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1.5 text-[var(--navy-brand)]/40 transition hover:text-[var(--gold-600)]"
+        className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 text-[var(--navy-brand)]/50 transition hover:text-[var(--gold-600)]"
       >
         <span className="text-[9px] font-semibold uppercase tracking-[0.4em]">Scroll</span>
         <span className="block h-7 w-px bg-gradient-to-b from-[var(--gold-bright)] to-transparent" />

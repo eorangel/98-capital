@@ -248,6 +248,61 @@ body {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold-bright) 20%, transparent);
 }
 
+/* Hero video background — Dallas financial district */
+.hero-section {
+  isolation: isolate;
+}
+
+.hero-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.2s ease, transform 18s ease-out;
+}
+
+.hero-video--ready {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--brand-bg) 72%, transparent) 0%,
+      color-mix(in srgb, var(--brand-bg) 55%, transparent) 38%,
+      color-mix(in srgb, var(--brand-bg) 78%, transparent) 100%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--navy-brand) 18%, transparent) 0%,
+      transparent 55%
+    );
+  backdrop-filter: blur(1px);
+}
+
+.hero-section .frame-corners {
+  background: color-mix(in srgb, var(--brand-bg) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold-bright) 35%, transparent);
+  border-radius: 0.75rem;
+  box-shadow: 0 24px 64px -32px rgba(0, 45, 92, 0.45);
+  backdrop-filter: blur(8px);
+}
+
 .stat-value {
   font-family: var(--font-cormorant), Georgia, serif;
   font-size: clamp(2rem, 4vw, 2.75rem);
