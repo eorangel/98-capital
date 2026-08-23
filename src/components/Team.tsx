@@ -23,7 +23,7 @@ const team = [
     bio: "Bachelor's degree in Actuarial Science and Master's degree in Economics and Finance from Universidad La Salle (Mexico). Expert in company formation, financial analysis, and advisory services — helping business owners deploy capital with discipline, clarity, and long-term vision.",
     phone: "Texas, USA",
     email: "erickortizrangel@gmail.com",
-    photo: null,
+    photo: "/team/erick-ortiz.png",
   },
 ];
 
