@@ -32,12 +32,12 @@ const team = [
 
 export default function Team() {
   return (
-    <section id="team" className="section-surface border-t border-[var(--border)] py-24">
+    <section id="team" className="py-24">
       <div className="mx-auto max-w-5xl px-6 lg:px-8">
         <div className="mx-auto max-w-xl text-center">
           <p className="section-label mb-3">Leadership</p>
           <h2 className="section-title">Our partners</h2>
-          <p className="mt-4 text-[15px] leading-relaxed text-white/65">
+          <p className="section-body mt-4">
             A founding team with deep expertise in markets, global finance, and
             strategic consulting — committed to serving entrepreneurs with integrity.
           </p>
@@ -56,23 +56,26 @@ export default function Team() {
                     className="headshot-img"
                   />
                 </div>
-                <h3 className="font-serif text-xl font-semibold text-white">{member.name}</h3>
-                <p className="mt-1.5 text-[11px] font-semibold tracking-[0.14em] text-gold-400 uppercase">
+                <h3 className="font-serif text-xl font-semibold text-[var(--navy-brand)]">
+                  {member.name}
+                </h3>
+                <p className="mt-1.5 text-[10px] font-bold tracking-[0.16em] text-[var(--gold-600)] uppercase">
                   {member.role}
                 </p>
               </div>
 
-              <p className="mt-5 flex-1 text-center text-[13px] leading-[1.7] text-white/62">
-                {member.bio}
-              </p>
+              <p className="section-body mt-5 flex-1 text-center text-[13px]">{member.bio}</p>
 
               <div className="mt-6 space-y-1.5 border-t border-[var(--border)] pt-5 text-center text-[13px]">
-                <a href={`tel:${member.tel}`} className="block text-white/55 transition hover:text-white">
+                <a
+                  href={`tel:${member.tel}`}
+                  className="block text-[var(--navy-brand)]/70 transition hover:text-[var(--navy-brand)]"
+                >
                   {member.phone}
                 </a>
                 <a
                   href={`mailto:${member.email}`}
-                  className="block font-medium text-gold-400/90 transition hover:text-gold-300"
+                  className="block font-semibold text-[var(--navy-brand)] transition hover:text-[var(--gold-600)]"
                 >
                   {member.email}
                 </a>

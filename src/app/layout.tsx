@@ -17,19 +17,19 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "98' Capital | Asset Management & Financial Consulting",
   description:
-    "Institutional-grade asset management and financial consulting for entrepreneurs and small business owners in Texas. Building lasting wealth through disciplined investing and personalized strategy.",
+    "Institutional-grade asset management and financial consulting for entrepreneurs and business owners. Building lasting wealth through disciplined investing and personalized strategy.",
   keywords: [
     "asset management",
     "financial consulting",
-    "Texas",
     "wealth management",
     "small business",
     "investment advisory",
+    "98 capital",
   ],
   openGraph: {
     title: "98' Capital | Asset Management & Financial Consulting",
     description:
-      "Accessible, transparent, and data-driven asset management for Texas entrepreneurs.",
+      "Accessible, transparent, and data-driven asset management for entrepreneurs.",
     type: "website",
   },
 };
