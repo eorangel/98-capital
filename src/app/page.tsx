@@ -1,3 +1,4 @@
+import BrandBackdrop from "@/components/BrandBackdrop";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
@@ -10,8 +11,9 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <>
+      <BrandBackdrop />
       <Navbar />
-      <main>
+      <main className="relative">
         <Hero />
         <Stats />
         <Services />

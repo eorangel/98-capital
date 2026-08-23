@@ -85,7 +85,7 @@ export default function Contact() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-gold-500 py-4 text-sm font-semibold text-navy-950 transition hover:bg-gold-400"
+                  className="btn-primary w-full rounded-full py-4 text-sm font-semibold tracking-wide"
                 >
                   Send inquiry
                 </button>

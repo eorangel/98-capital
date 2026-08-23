@@ -21,7 +21,7 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="relative border-t border-white/8 py-28">
+    <section id="services" className="relative py-28">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="section-label mb-4">Services</p>

@@ -24,7 +24,7 @@ const team = [
 
 export default function Team() {
   return (
-    <section id="team" className="border-t border-white/8 bg-navy-900/30 py-28">
+    <section id="team" className="section-surface border-t border-white/6 py-28">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="section-label mb-4">Leadership</p>

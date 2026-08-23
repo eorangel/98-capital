@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Logo from "@/components/Logo";
 
 const links = [
   { href: "#services", label: "Services" },
@@ -14,7 +15,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -22,36 +23,28 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "border-b border-white/8 bg-navy-950/90 backdrop-blur-xl shadow-lg shadow-black/20"
-          : "bg-transparent"
+          ? "border-b border-white/6 bg-navy-deep/88 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.35)]"
+          : "bg-gradient-to-b from-navy-deep/90 to-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 lg:px-8">
-        <a href="#" className="group flex flex-col leading-none">
-          <span className="font-serif text-2xl font-semibold tracking-tight text-white">
-            98&apos; Capital
-          </span>
-          <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.35em] text-gold-500">
-            Asset Management
-          </span>
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 lg:px-8">
+        <a href="#" className="transition opacity-95 hover:opacity-100">
+          <Logo variant="nav" priority />
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-9 md:flex">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-white/70 transition hover:text-gold-400"
+              className="text-[13px] font-medium tracking-wide text-white/65 transition hover:text-gold-400"
             >
               {link.label}
             </a>
           ))}
-          <a
-            href="#contact"
-            className="rounded-full border border-gold-500/40 bg-gold-500/10 px-5 py-2.5 text-sm font-semibold text-gold-400 transition hover:border-gold-400 hover:bg-gold-500/20"
-          >
+          <a href="#contact" className="btn-primary rounded-full px-6 py-2.5 text-[13px] font-semibold">
             Schedule a call
           </a>
         </nav>
@@ -62,20 +55,20 @@ export default function Navbar() {
           className="flex flex-col gap-1.5 md:hidden"
           onClick={() => setOpen((v) => !v)}
         >
-          <span className={`h-0.5 w-6 bg-white transition ${open ? "translate-y-2 rotate-45" : ""}`} />
-          <span className={`h-0.5 w-6 bg-white transition ${open ? "opacity-0" : ""}`} />
-          <span className={`h-0.5 w-6 bg-white transition ${open ? "-translate-y-2 -rotate-45" : ""}`} />
+          <span className={`h-0.5 w-6 bg-white/90 transition ${open ? "translate-y-2 rotate-45" : ""}`} />
+          <span className={`h-0.5 w-6 bg-white/90 transition ${open ? "opacity-0" : ""}`} />
+          <span className={`h-0.5 w-6 bg-white/90 transition ${open ? "-translate-y-2 -rotate-45" : ""}`} />
         </button>
       </div>
 
       {open && (
-        <div className="border-t border-white/8 bg-navy-950 px-6 py-6 md:hidden">
+        <div className="border-t border-white/6 bg-navy-deep/95 px-6 py-6 backdrop-blur-xl md:hidden">
           <nav className="flex flex-col gap-4">
             {links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-base font-medium text-white/80"
+                className="text-base font-medium text-white/85"
                 onClick={() => setOpen(false)}
               >
                 {link.label}

@@ -7,12 +7,15 @@ const stats = [
 
 export default function Stats() {
   return (
-    <section className="border-y border-white/8 bg-navy-900/50 py-16">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-6 lg:grid-cols-4 lg:px-8">
+    <section id="stats" className="section-surface border-y border-white/6 py-20">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-6 lg:grid-cols-4 lg:gap-8 lg:px-8">
         {stats.map((stat) => (
-          <div key={stat.label} className="text-center lg:text-left">
-            <p className="font-serif text-4xl font-semibold gold-gradient-text">{stat.value}</p>
-            <p className="mt-2 text-sm leading-relaxed text-white/50">{stat.label}</p>
+          <div key={stat.label} className="relative text-center lg:text-left">
+            <div className="mx-auto mb-4 h-px w-8 bg-gold-500/40 lg:mx-0" />
+            <p className="font-serif text-4xl font-semibold gold-gradient-text lg:text-5xl">
+              {stat.value}
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-white/45">{stat.label}</p>
           </div>
         ))}
       </div>
