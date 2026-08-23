@@ -1,41 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --surface-base: #f6f4ef;
-  --surface-elevated: #ffffff;
-  --surface-muted: #ece8e0;
-  --navy-deep: #0a1b33;
-  --navy-900: #0f2744;
-  --navy-800: #152e52;
-  --navy-700: #1c3a66;
-  --navy-600: #2a4a73;
-  --text-primary: #0a1b33;
-  --text-secondary: #4a5568;
-  --text-muted: #6b7280;
-  --gold-300: #e2c78a;
+  /* Slate-blue brand plate (matches official logo background) */
+  --slate-base: #6b7789;
+  --slate-deep: #556070;
+  --slate-light: #8491a3;
+  --slate-muted: #5a6678;
+  --navy-brand: #1a3a6b;
+  --navy-deep: #0f2744;
   --gold-400: #d4b978;
-  --gold-500: #b8924a;
-  --gold-600: #96753a;
-  --border: rgba(10, 27, 51, 0.08);
-  --border-strong: rgba(10, 27, 51, 0.14);
+  --gold-500: #c9a962;
+  --gold-600: #a8874f;
+  --cream: #f4f1ea;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.82);
+  --text-muted: rgba(255, 255, 255, 0.58);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.2);
 }
 
 @theme inline {
-  --color-surface-base: var(--surface-base);
-  --color-surface-elevated: var(--surface-elevated);
-  --color-surface-muted: var(--surface-muted);
+  --color-slate-base: var(--slate-base);
+  --color-slate-deep: var(--slate-deep);
+  --color-slate-light: var(--slate-light);
+  --color-slate-muted: var(--slate-muted);
+  --color-navy-brand: var(--navy-brand);
   --color-navy-deep: var(--navy-deep);
-  --color-navy-900: var(--navy-900);
-  --color-navy-800: var(--navy-800);
-  --color-navy-700: var(--navy-700);
-  --color-navy-600: var(--navy-600);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
-  --color-gold-300: var(--gold-300);
   --color-gold-400: var(--gold-400);
   --color-gold-500: var(--gold-500);
   --color-gold-600: var(--gold-600);
+  --color-cream: var(--cream);
   --font-serif: var(--font-cormorant);
   --font-sans: var(--font-dm-sans);
 }
@@ -45,20 +39,20 @@ html {
 }
 
 body {
-  background: var(--surface-base);
+  background: var(--slate-base);
   color: var(--text-primary);
   font-family: var(--font-dm-sans), system-ui, sans-serif;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--gold-500) 28%, transparent);
-  color: var(--navy-deep);
+  background: color-mix(in srgb, var(--gold-500) 35%, transparent);
+  color: white;
 }
 
 .grid-overlay {
   background-image:
-    linear-gradient(color-mix(in srgb, var(--navy-deep) 4%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--navy-deep) 4%, transparent) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, white 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, white 6%, transparent) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 
@@ -69,25 +63,26 @@ body {
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #96753a 0%, #b8924a 45%, #c9a962 100%);
+  background: linear-gradient(135deg, #f0ddb0 0%, #c9a962 45%, #a8874f 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .card-glass {
-  background: var(--surface-elevated);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--slate-deep) 88%, black),
+    color-mix(in srgb, var(--slate-muted) 92%, black)
+  );
   border: 1px solid var(--border);
   box-shadow:
-    0 4px 24px -8px rgba(10, 27, 51, 0.08),
-    0 1px 2px rgba(10, 27, 51, 0.04);
+    0 16px 40px -20px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 color-mix(in srgb, white 8%, transparent);
 }
 
 .card-glass:hover {
   border-color: color-mix(in srgb, var(--gold-500) 35%, transparent);
-  box-shadow:
-    0 12px 40px -12px rgba(10, 27, 51, 0.12),
-    0 1px 2px rgba(10, 27, 51, 0.04);
 }
 
 .section-label {
@@ -95,50 +90,55 @@ body {
   text-transform: uppercase;
   font-size: 0.68rem;
   font-weight: 600;
-  color: var(--gold-600);
+  color: var(--gold-400);
 }
 
 .section-surface {
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--surface-muted) 55%, transparent) 0%,
+    color-mix(in srgb, var(--slate-deep) 55%, transparent) 0%,
     transparent 100%
   );
 }
 
 .logo-glow {
-  filter: drop-shadow(0 8px 24px rgba(10, 27, 51, 0.06));
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.25));
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--navy-800), var(--navy-deep));
+  background: linear-gradient(135deg, var(--navy-brand), var(--navy-deep));
   color: white;
-  box-shadow: 0 8px 24px -8px rgba(10, 27, 51, 0.35);
+  border: 1px solid color-mix(in srgb, white 12%, transparent);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.4);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, var(--navy-700), var(--navy-900));
+  background: linear-gradient(135deg, #234a7d, var(--navy-brand));
 }
 
 .btn-outline {
   border: 1px solid var(--border-strong);
-  background: var(--surface-elevated);
-  color: var(--text-primary);
+  background: color-mix(in srgb, white 6%, transparent);
+  color: var(--cream);
 }
 
 .btn-outline:hover {
   border-color: color-mix(in srgb, var(--gold-500) 50%, transparent);
-  background: color-mix(in srgb, var(--gold-500) 6%, white);
+  background: color-mix(in srgb, var(--gold-500) 10%, transparent);
 }
 
 .service-pill {
   border: 1px solid var(--border-strong);
-  background: var(--surface-elevated);
-  box-shadow: 0 2px 12px -4px rgba(10, 27, 51, 0.08);
+  background: color-mix(in srgb, var(--slate-deep) 70%, black);
+  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.35);
 }
 
 .service-pill:hover {
   border-color: color-mix(in srgb, var(--gold-500) 45%, transparent);
-  background: color-mix(in srgb, var(--gold-500) 5%, white);
-  box-shadow: 0 8px 24px -8px rgba(10, 27, 51, 0.1);
+  background: color-mix(in srgb, var(--slate-muted) 85%, black);
+}
+
+.team-photo {
+  object-fit: cover;
+  object-position: center top;
 }

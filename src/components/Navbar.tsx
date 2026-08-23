@@ -25,13 +25,13 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "border-b border-[var(--border)] bg-surface-elevated/92 backdrop-blur-xl shadow-[0_4px_24px_rgba(10,27,51,0.06)]"
-          : "bg-surface-base/80 backdrop-blur-sm"
+          ? "border-b border-[var(--border)] bg-slate-deep/92 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.25)]"
+          : "bg-slate-base/75 backdrop-blur-sm"
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 lg:px-8">
-        <a href="#" className="transition hover:opacity-90">
-          <Logo variant="nav" />
+        <a href="#" className="transition hover:opacity-95">
+          <Logo variant="nav" priority />
         </a>
 
         <nav className="hidden items-center gap-9 md:flex">
@@ -39,7 +39,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-[13px] font-medium tracking-wide text-text-secondary transition hover:text-navy-deep"
+              className="text-[13px] font-medium tracking-wide text-white/75 transition hover:text-gold-400"
             >
               {link.label}
             </a>
@@ -55,20 +55,20 @@ export default function Navbar() {
           className="flex flex-col gap-1.5 md:hidden"
           onClick={() => setOpen((v) => !v)}
         >
-          <span className={`h-0.5 w-6 bg-navy-deep transition ${open ? "translate-y-2 rotate-45" : ""}`} />
-          <span className={`h-0.5 w-6 bg-navy-deep transition ${open ? "opacity-0" : ""}`} />
-          <span className={`h-0.5 w-6 bg-navy-deep transition ${open ? "-translate-y-2 -rotate-45" : ""}`} />
+          <span className={`h-0.5 w-6 bg-white transition ${open ? "translate-y-2 rotate-45" : ""}`} />
+          <span className={`h-0.5 w-6 bg-white transition ${open ? "opacity-0" : ""}`} />
+          <span className={`h-0.5 w-6 bg-white transition ${open ? "-translate-y-2 -rotate-45" : ""}`} />
         </button>
       </div>
 
       {open && (
-        <div className="border-t border-[var(--border)] bg-surface-elevated px-6 py-6 md:hidden">
+        <div className="border-t border-[var(--border)] bg-slate-deep/95 px-6 py-6 backdrop-blur-xl md:hidden">
           <nav className="flex flex-col gap-4">
             {links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-base font-medium text-text-primary"
+                className="text-base font-medium text-white/90"
                 onClick={() => setOpen(false)}
               >
                 {link.label}
