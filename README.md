@@ -1,6 +1,8 @@
 # 98' Capital — Landing Page
 
-Professional landing page for **98' Capital**: asset management and financial consulting for entrepreneurs and small business owners in Texas.
+Professional landing page for **98' Capital**: asset management and financial consulting for entrepreneurs and business owners.
+
+Live site: [98-capital.vercel.app](https://98-capital.vercel.app)
 
 ## Stack
 
@@ -29,14 +31,19 @@ npx vercel --prod
 src/
   app/          → layout, page, global styles
   components/   → Navbar, Hero, Services, Team, Contact, etc.
+public/
+  hero/         → Dallas skyline video background
+  team/         → Partner headshots
 ```
 
 ## Partners
 
 - **David Cano** — Investment Strategy
 - **Norberto Carmona** — Global Markets & Derivatives
-- **Erick Ortiz** — Technology & Financial Operations
+- **Erick Ortiz** — Financial Consulting & Strategy
 
 ---
 
-Separate from the Fly Across FP&A platform. See `../Fly Across/ESTADO_PAUSA.md` for that project.
+This repository contains the **public marketing landing page** only. The client profile platform will be developed as a separate project.
+
+Separate from the Fly Across FP&A platform (`Fly-Across-FP-A`).
