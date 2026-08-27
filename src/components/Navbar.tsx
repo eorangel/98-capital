@@ -44,6 +44,12 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          <a
+            href="/login"
+            className="text-[12px] font-semibold tracking-[0.08em] text-[var(--navy-brand)] transition hover:text-[var(--gold-600)] uppercase"
+          >
+            Client Portal
+          </a>
           <a href="#contact" className="btn-primary rounded-sm px-5 py-2.5 text-[12px] font-bold tracking-wide uppercase">
             Schedule a call
           </a>
@@ -74,6 +80,13 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
+            <a
+              href="/login"
+              className="text-base font-semibold text-[var(--navy-brand)]"
+              onClick={() => setOpen(false)}
+            >
+              Client Portal
+            </a>
           </nav>
         </div>
       )}
