@@ -1,7 +1,7 @@
 # 98' Capital — Proyecto en pausa
 
-**Fecha de pausa:** 27 de agosto de 2026  
-**Estado:** pausado para trabajar en otro repositorio; código guardado y sincronizado
+**Fecha de pausa:** 28 de agosto de 2026  
+**Estado:** guardado en GitHub, servicios detenidos, listo para abrir otro repositorio
 
 ---
 
@@ -10,7 +10,7 @@
 | Item | Estado |
 |------|--------|
 | Git `main` | Sincronizado con `origin/main` |
-| Último commit | `c19dd27` — Add MVP client portal with admin and client profiles |
+| Último commit | `21b137c` — Document project pause state for 98 Capital MVP portal |
 | Remote | https://github.com/eorangel/98-capital.git |
 | Sitio en producción | https://98-capital.vercel.app |
 | Portal (demo) | https://98-capital.vercel.app/login |
